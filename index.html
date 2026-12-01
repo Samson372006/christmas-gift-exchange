@@ -10,34 +10,37 @@
   <meta property="og:description" content="12 月 25 日，带上两份礼物，到 Esther 家一起过圣诞。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://samson372006.github.io/christmas-gift-exchange/christmas-room.webp">
-  <link rel="stylesheet" href="style.css?v=santa">
+  <link rel="stylesheet" href="style.css?v=dinner">
   <script src="invitation.js?v=card2" defer></script>
 </head>
 <body>
   <div class="snowfall" aria-hidden="true">
-    <i style="--x:4%;--s:4px;--d:13s;--t:-7s"></i>
-    <i style="--x:18%;--s:5px;--d:19s;--t:-12s"></i>
-    <i style="--x:34%;--s:4px;--d:15s;--t:-5s"></i>
-    <i style="--x:49%;--s:5px;--d:20s;--t:-13s"></i>
-    <i style="--x:65%;--s:4px;--d:17s;--t:-2s"></i>
-    <i style="--x:81%;--s:5px;--d:19s;--t:-14s"></i>
-    <i style="--x:96%;--s:4px;--d:16s;--t:-10s"></i>
+    <i style="--x:4%;--s:16px;--d:13s;--t:-7s"></i>
+    <i style="--x:18%;--s:19px;--d:19s;--t:-12s"></i>
+    <i style="--x:34%;--s:16px;--d:15s;--t:-5s"></i>
+    <i style="--x:49%;--s:19px;--d:20s;--t:-13s"></i>
+    <i style="--x:65%;--s:16px;--d:17s;--t:-2s"></i>
+    <i style="--x:81%;--s:19px;--d:19s;--t:-14s"></i>
+    <i style="--x:96%;--s:16px;--d:16s;--t:-10s"></i>
   </div>
   <dialog id="envelope-opening" class="opening" aria-labelledby="opening-title">
     <div class="opening-content">
       <p class="opening-brand">李家小孩</p>
-      <h2 id="opening-title">给你一封圣诞邀请</h2>
-      <div class="opening-stage" aria-hidden="true">
-        <div class="envelope">
-          <div class="envelope-back"></div>
-          <div class="envelope-card"><span>李家小孩</span><b>圣诞交换礼物</b><small>12 月 25 日</small></div>
-          <div class="envelope-pocket"></div>
-          <div class="envelope-flap"></div>
-          <span class="seal">✳</span>
-        </div>
+      <h2 id="opening-title">晚餐刚开始</h2>
+      <p class="scene-caption">我们正围着餐桌聊天，忽然收到一张写着「李家小孩」的卡片。</p>
+      <div class="opening-stage">
+        <button id="open-envelope" class="envelope-trigger" type="button" autofocus>
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope-back"></span>
+            <span class="envelope-card"><span>李家小孩</span><b>圣诞交换礼物</b><small>12 月 25 日</small></span>
+            <span class="envelope-pocket"></span>
+            <span class="envelope-flap"></span>
+            <span class="seal">✳</span>
+          </span>
+          <span class="open-button">拆开桌上的卡片</span>
+        </button>
         <img class="santa-greeter" src="santa-greeter.webp" width="403" height="610" alt="" fetchpriority="high">
       </div>
-      <button class="open-button" id="open-envelope" type="button" autofocus>打开信封</button>
     </div>
   </dialog>
   <header class="top wrap">

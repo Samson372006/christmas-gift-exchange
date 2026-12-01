@@ -134,21 +134,30 @@ h1 {
   margin: 0;
   padding: 0;
   border: 0;
-  background: radial-gradient(ellipse at 50% 44%, #732b3e 0, #4b1b2d 42%, var(--wine-deep) 76%);
+  background:
+    linear-gradient(180deg, #160b11e6 0%, #20101969 42%, #1b0d11c9 100%),
+    url("christmas-dinner.webp") center / cover no-repeat,
+    var(--wine-deep);
   color: var(--cream);
   text-align: center;
 }
 .opening::backdrop { background: var(--wine-deep); }
 .opening-content { display: grid; justify-items: center; align-content: center; min-height: 100%; padding: 2rem .85rem; }
 .opening-brand { color: var(--gold); font: 700 1.01rem var(--serif); letter-spacing: .23em; }
-.opening h2 { margin-top: .6rem; font-size: clamp(1.7rem, 5.2vw, 3.1rem); }
+.opening h2 { margin-top: .6rem; font-size: clamp(1.7rem, 5.2vw, 3.1rem); text-shadow: 0 2px 18px #160b11; }
+.scene-caption {
+  margin: .63rem 0 0;
+  max-width: 25em;
+  color: #fff0da;
+  text-shadow: 0 1px 8px #13090e, 0 2px 18px #13090e;
+}
 .opening-stage {
   width: min(100%, 37rem);
   display: flex;
   justify-content: center;
   align-items: end;
   gap: clamp(.15rem, 1.7vw, .85rem);
-  margin: clamp(3rem, 8vh, 5.6rem) 0 clamp(1.5rem, 5vh, 2.45rem);
+  margin: clamp(2rem, 6vh, 4rem) 0 0;
 }
 .santa-greeter {
   display: block;
@@ -157,18 +166,38 @@ h1 {
   height: auto;
   filter: drop-shadow(0 8px 15px #250e1ba8);
   transform-origin: center bottom;
+  margin-bottom: 3.5rem;
 }
-.opening[open] .santa-greeter { animation: santa-steps-in 920ms cubic-bezier(.19,.7,.33,1) 140ms both; }
+.opening[open] .santa-greeter { animation: santa-steps-in 920ms cubic-bezier(.19,.7,.33,1) 190ms both; }
 @keyframes santa-steps-in {
   0% { opacity: 0; transform: translateX(38%) rotate(7deg); }
   65% { opacity: 1; transform: translate(-4%, -3%) rotate(-3deg); }
   82% { transform: translate(2%, 0) rotate(1deg); }
   100% { opacity: 1; transform: none; }
 }
+.envelope-trigger {
+  display: grid;
+  width: min(65%, 22rem);
+  justify-items: center;
+  gap: .8rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+}
+.envelope-trigger:focus-visible { outline-color: var(--cream); }
+.opening[open]:not(.is-opening) .envelope-trigger { animation: card-arrives 740ms cubic-bezier(.17,.75,.3,1) 470ms both; }
+@keyframes card-arrives {
+  0% { opacity: 0; transform: translate(12%, 12%) rotate(9deg) scale(.86); }
+  72% { opacity: 1; transform: translate(-2%, -2%) rotate(-2deg); }
+  100% { opacity: 1; transform: none; }
+}
 .envelope {
+  display: block;
   position: relative;
   isolation: isolate;
-  width: min(65%, 22rem);
+  width: 100%;
   aspect-ratio: 1.65;
   perspective: 650px;
 }
@@ -230,6 +259,8 @@ h1 {
   font-size: 1.25rem;
 }
 .open-button {
+  display: grid;
+  place-items: center;
   min-height: 2.85rem;
   border: 1px solid var(--gold);
   border-radius: 2rem;
@@ -239,9 +270,8 @@ h1 {
   font: 700 1rem var(--sans);
   cursor: pointer;
 }
-.open-button:hover { background: #f9ddbb; }
-.open-button:focus-visible { outline-color: #fff2d4; }
-.opening.is-opening .opening-brand, .opening.is-opening h2 { animation: soften-heading 550ms ease 560ms both; }
+.envelope-trigger:hover .open-button { background: #f9ddbb; }
+.opening.is-opening .opening-brand, .opening.is-opening h2, .opening.is-opening .scene-caption { animation: soften-heading 550ms ease 560ms both; }
 @keyframes soften-heading { to { opacity: .12; transform: translateY(-.6rem); } }
 .opening.is-opening .seal { animation: release-seal 350ms ease both; }
 .opening.is-opening .envelope-flap { animation: fold-flap 580ms ease 250ms both; }
@@ -255,17 +285,16 @@ h1 {
 .snowfall { pointer-events: none; position: fixed; inset: 0; z-index: 3; overflow: hidden; }
 .snowfall i {
   position: absolute;
-  top: -1rem;
+  top: -1.6rem;
   left: var(--x);
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 3px #9f6555aa;
-  opacity: .73;
+  color: #fffaf0;
+  font: 600 var(--s)/1 "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
+  text-shadow: 0 0 6px #fff2d688, 0 1px 2px #5226338c;
+  opacity: .82;
   animation: snow-drift var(--d) linear var(--t) infinite;
 }
-@keyframes snow-drift { to { transform: translate(2rem, 108vh); } }
+.snowfall i::before { content: "❄︎"; }
+@keyframes snow-drift { to { transform: translate(2rem, 110vh) rotate(200deg); } }
 .snowfall.is-paused { display: none; }
 @media (max-width: 740px) {
   .hero, .details dl { grid-template-columns: 1fr; }
@@ -275,6 +304,6 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .snowfall { display: none; }
-  .opening[open] .santa-greeter { animation: none; }
+  .opening[open] .santa-greeter, .opening[open]:not(.is-opening) .envelope-trigger { animation: none; }
   .gift-card[open] .gift-inside { animation: none; }
 }
