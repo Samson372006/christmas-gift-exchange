@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3d1923">
+  <title>李家小孩 · 圣诞交换礼物</title>
+  <meta name="description" content="12 月 25 日，李家小孩一起交换礼物。好礼物 RM50，坏礼物预算不限。地点待定。">
+  <meta property="og:title" content="李家小孩 · 圣诞交换礼物">
+  <meta property="og:description" content="12 月 25 日，带上两份礼物，一起过圣诞。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://samson372006.github.io/christmas-gift-exchange/gifts-by-candlelight.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="invitation.js" defer></script>
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true">
+    <i style="--x:4%;--s:4px;--d:13s;--t:-7s"></i>
+    <i style="--x:10%;--s:3px;--d:16s;--t:-3s"></i>
+    <i style="--x:18%;--s:5px;--d:19s;--t:-12s"></i>
+    <i style="--x:26%;--s:2px;--d:11s;--t:-8s"></i>
+    <i style="--x:34%;--s:4px;--d:15s;--t:-5s"></i>
+    <i style="--x:41%;--s:3px;--d:17s;--t:-9s"></i>
+    <i style="--x:49%;--s:5px;--d:20s;--t:-13s"></i>
+    <i style="--x:58%;--s:3px;--d:13s;--t:-10s"></i>
+    <i style="--x:65%;--s:4px;--d:17s;--t:-2s"></i>
+    <i style="--x:72%;--s:2px;--d:14s;--t:-9s"></i>
+    <i style="--x:81%;--s:5px;--d:19s;--t:-14s"></i>
+    <i style="--x:88%;--s:3px;--d:12s;--t:-1s"></i>
+    <i style="--x:96%;--s:4px;--d:16s;--t:-10s"></i>
+  </div>
+  <dialog id="envelope-opening" class="opening" aria-labelledby="opening-title">
+    <div class="opening-content">
+      <p class="opening-brand">李家小孩</p>
+      <h2 id="opening-title">给你一封圣诞邀请</h2>
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope-back"></div>
+        <div class="envelope-card"><span>李家小孩</span><b>圣诞交换礼物</b><small>12 月 25 日</small></div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <span class="seal">✳</span>
+      </div>
+      <button class="open-button" id="open-envelope" type="button" autofocus>打开信封</button>
+    </div>
+  </dialog>
+  <header class="top wrap">
+    <span>李家小孩</span>
+    <button class="snow-toggle" id="snow-toggle" type="button" hidden>暂停飘雪</button>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="hero-date"><time datetime="2026-12-25">12 月 25 日</time> · 星期五</p>
+        <h1 id="title" tabindex="-1">圣诞交换<br>礼物</h1>
+        <p>今年圣诞，想和你们一起拆礼物、吃点好吃的，聊聊最近过得怎样。带上一份认真挑的礼物，再带上一份让人猜不到的。剩下的，就交给拆礼物的那一刻吧。</p>
+        <a href="#gift-guide" class="details-link">看看要带什么</a>
+      </div>
+      <figure class="gift-photo"><img src="gifts-by-candlelight.webp" width="1440" height="960" alt="烛光里两份系着缎带的圣诞礼物" fetchpriority="high"></figure>
+    </section>
+    <section class="details wrap" aria-labelledby="details-title">
+      <h2 id="details-title">圣诞那天见</h2>
+      <dl>
+        <div><dt>日期</dt><dd><time datetime="2026-12-25">2026 年 12 月 25 日</time></dd></div>
+        <div><dt>时间</dt><dd>稍后通知</dd></div>
+        <div><dt>地点</dt><dd>待定</dd></div>
+      </dl>
+    </section>
+    <section class="guide" id="gift-guide" aria-labelledby="guide-title">
+      <div class="wrap">
+        <h2 id="guide-title">请每人准备两份礼物</h2>
+        <div class="gifts">
+          <article>
+            <p class="budget">RM50</p>
+            <h3>好礼物 × 1</h3>
+            <p>挑一份收到时会觉得被惦记的小礼物。可以是实用的小东西，也可以是你自己拆到会开心的那种。</p>
+          </article>
+          <article>
+            <p class="budget">预算不限</p>
+            <h3>坏礼物 × 1</h3>
+            <p>挑一份意想不到、能逗大家笑的礼物。越有创意越好，简单的小东西也能很好玩。</p>
+          </article>
+        </div>
+        <p class="gift-tip">两份礼物分开包装，留到当天再揭晓。</p>
+      </div>
+    </section>
+    <section class="farewell wrap" aria-label="圣诞祝福">
+      <p>今年圣诞，希望餐桌旁有你。<br>李家小孩，12 月 25 日见！</p>
+      <div class="music">
+        <p id="music-title">圣诞音乐 · Jingle Bells</p>
+        <audio id="christmas-song" src="jingle-bells.mp3" loop controls preload="auto" aria-labelledby="music-title"></audio>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
