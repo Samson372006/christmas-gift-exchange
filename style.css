@@ -83,12 +83,43 @@ h1 {
 .guide { color: var(--cream); background: var(--wine); padding-block: clamp(2.75rem, 6.3vw, 5.1rem); }
 .guide h2 { font-size: clamp(1.62rem, 4vw, 2.7rem); }
 .gifts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-.gifts article { padding: clamp(1.25rem, 4vw, 2.35rem); border: 1px solid #a97670; background: #572334; }
-.gifts h3 { margin: .25rem 0 .6rem; font-size: clamp(1.35rem, 4vw, 2.1rem); }
+.gifts { align-items: start; }
+.gift-card {
+  border: 1px solid #ba8e78;
+  box-shadow: 0 .65rem 1.4rem #21081438, inset 0 0 0 4px #572334, inset 0 0 0 5px #b67f644e;
+  background: linear-gradient(136deg, #61283a, #4e2030);
+  color: var(--cream);
+  perspective: 850px;
+}
+.gift-card summary {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  padding: clamp(1.35rem, 4vw, 2.35rem);
+  list-style: none;
+  cursor: pointer;
+}
+.gift-card summary::-webkit-details-marker { display: none; }
+.gift-card summary:hover .flip { color: #fff8e8; }
+.gift-card summary:focus-visible { outline: .18rem solid var(--gold); outline-offset: .2rem; }
+.gift-card strong { font: 700 clamp(1.46rem, 4vw, 2.1rem)/1.28 var(--serif); }
 .budget { color: var(--gold); font-size: 1.07rem; font-weight: 700; letter-spacing: .04em; }
+.flip { color: var(--gold); font-size: .93rem; text-decoration: underline; text-underline-offset: .23rem; margin-top: .37rem; }
+.gift-card:not([open]) .to-close, .gift-card[open] .to-open { display: none; }
+.gift-inside {
+  margin: 0 clamp(1.35rem, 4vw, 2.35rem) clamp(1.35rem, 4vw, 2.35rem);
+  padding: .85rem 1rem;
+  border: 1px solid #cda887;
+  background: var(--cream);
+  color: var(--ink);
+  transform-origin: center top;
+}
+.gift-card[open] .gift-inside { animation: turn-card 420ms ease-out both; }
+@keyframes turn-card { from { opacity: .3; transform: rotateX(-48deg); } to { opacity: 1; transform: none; } }
 .gift-tip { margin-top: 1.2rem; color: #f9dfc3; }
 .farewell { display: grid; place-items: center; text-align: center; padding-block: clamp(2.9rem, 7vw, 5.6rem); color: var(--wine); }
 .farewell > p { font: 700 clamp(1.42rem, 3.7vw, 2.25rem)/1.58 var(--serif); }
+.closing-signature { color: var(--bordeaux); font: 700 1rem var(--serif); letter-spacing: .14em; margin-top: 1.15rem; }
 .music { margin-top: 1.4rem; width: min(100%, 21rem); }
 .music p { font-size: .91rem; color: var(--muted); margin-bottom: .4rem; }
 .music audio { width: 100%; display: block; }
@@ -149,8 +180,10 @@ h1 {
   display: grid;
   align-content: center;
   justify-items: center;
-  border: .25rem double #bf9b78;
-  background: var(--cream);
+  border: 1px solid #96734d;
+  background: linear-gradient(140deg, #fffaf0, #fff2d9);
+  outline: 1px solid #bd9761;
+  outline-offset: -.42rem;
   color: var(--wine);
   box-shadow: 0 .5rem 1rem #2c102834;
 }
@@ -186,13 +219,15 @@ h1 {
 }
 .open-button:hover { background: #f9ddbb; }
 .open-button:focus-visible { outline-color: #fff2d4; }
-.opening.is-opening .seal { animation: release-seal 250ms ease both; }
-.opening.is-opening .envelope-flap { animation: fold-flap 520ms ease 160ms both; }
-.opening.is-opening .envelope-card { animation: slide-card 650ms cubic-bezier(.2,.8,.25,1) 550ms both; }
-.opening.is-opening, .opening.is-opening::backdrop { animation: fade-opening 340ms ease 1150ms both; }
+.opening.is-opening .opening-brand, .opening.is-opening h2 { animation: soften-heading 550ms ease 560ms both; }
+@keyframes soften-heading { to { opacity: .12; transform: translateY(-.6rem); } }
+.opening.is-opening .seal { animation: release-seal 350ms ease both; }
+.opening.is-opening .envelope-flap { animation: fold-flap 580ms ease 250ms both; }
+.opening.is-opening .envelope-card { animation: slide-card 760ms cubic-bezier(.2,.8,.25,1) 760ms both; }
+.opening.is-opening, .opening.is-opening::backdrop { animation: fade-opening 370ms ease 1550ms both; }
 @keyframes release-seal { to { opacity: 0; transform: translate(-50%, -50%) rotate(-18deg) scale(.86); } }
 @keyframes fold-flap { 0% { z-index: 3; } 52% { z-index: 3; } 53% { z-index: 0; } 100% { transform: rotateX(180deg); z-index: 0; } }
-@keyframes slide-card { to { transform: translateY(-60%) rotate(-3deg); } }
+@keyframes slide-card { to { transform: translateY(-76%) rotate(-3deg); } }
 @keyframes fade-opening { to { opacity: 0; } }
 
 .snowfall { pointer-events: none; position: fixed; inset: 0; z-index: 3; overflow: hidden; }
@@ -218,4 +253,5 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .snowfall { display: none; }
+  .gift-card[open] .gift-inside { animation: none; }
 }

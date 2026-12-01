@@ -10,23 +10,17 @@
   <meta property="og:description" content="12 月 25 日，带上两份礼物，一起过圣诞。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://samson372006.github.io/christmas-gift-exchange/gifts-by-candlelight.webp">
-  <link rel="stylesheet" href="style.css">
-  <script src="invitation.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=card2">
+  <script src="invitation.js?v=card2" defer></script>
 </head>
 <body>
   <div class="snowfall" aria-hidden="true">
     <i style="--x:4%;--s:4px;--d:13s;--t:-7s"></i>
-    <i style="--x:10%;--s:3px;--d:16s;--t:-3s"></i>
     <i style="--x:18%;--s:5px;--d:19s;--t:-12s"></i>
-    <i style="--x:26%;--s:2px;--d:11s;--t:-8s"></i>
     <i style="--x:34%;--s:4px;--d:15s;--t:-5s"></i>
-    <i style="--x:41%;--s:3px;--d:17s;--t:-9s"></i>
     <i style="--x:49%;--s:5px;--d:20s;--t:-13s"></i>
-    <i style="--x:58%;--s:3px;--d:13s;--t:-10s"></i>
     <i style="--x:65%;--s:4px;--d:17s;--t:-2s"></i>
-    <i style="--x:72%;--s:2px;--d:14s;--t:-9s"></i>
     <i style="--x:81%;--s:5px;--d:19s;--t:-14s"></i>
-    <i style="--x:88%;--s:3px;--d:12s;--t:-1s"></i>
     <i style="--x:96%;--s:4px;--d:16s;--t:-10s"></i>
   </div>
   <dialog id="envelope-opening" class="opening" aria-labelledby="opening-title">
@@ -69,22 +63,33 @@
       <div class="wrap">
         <h2 id="guide-title">请每人准备两份礼物</h2>
         <div class="gifts">
-          <article>
-            <p class="budget">RM50</p>
-            <h3>好礼物 × 1</h3>
-            <p>挑一份收到时会觉得被惦记的小礼物。可以是实用的小东西，也可以是你自己拆到会开心的那种。</p>
-          </article>
-          <article>
-            <p class="budget">预算不限</p>
-            <h3>坏礼物 × 1</h3>
-            <p>挑一份意想不到、能逗大家笑的礼物。越有创意越好，简单的小东西也能很好玩。</p>
-          </article>
+          <details class="gift-card">
+            <summary>
+              <span class="budget">RM50</span>
+              <strong>好礼物 × 1</strong>
+              <span class="flip"><span class="to-open">翻开看灵感</span><span class="to-close">收起小卡</span></span>
+            </summary>
+            <div class="gift-inside">
+              <p>挑一份你自己收到也会开心的礼物。可以是一盒好吃的巧克力、一本想分享的书，或一件平时舍不得买的小东西。</p>
+            </div>
+          </details>
+          <details class="gift-card">
+            <summary>
+              <span class="budget">预算不限</span>
+              <strong>坏礼物 × 1</strong>
+              <span class="flip"><span class="to-open">翻开看灵感</span><span class="to-close">收起小卡</span></span>
+            </summary>
+            <div class="gift-inside">
+              <p>选一份拆开全场会笑的礼物。比如把一双袜子包进华丽的大礼盒，或找一件谁都猜不到的搞怪小物。</p>
+            </div>
+          </details>
         </div>
         <p class="gift-tip">两份礼物分开包装，留到当天再揭晓。</p>
       </div>
     </section>
     <section class="farewell wrap" aria-label="圣诞祝福">
-      <p>今年圣诞，希望餐桌旁有你。<br>李家小孩，12 月 25 日见！</p>
+      <p>这一年大家各忙各的。<br>圣诞那天，回来坐坐，一起拆礼物。<br>最想见到的，还是你们。</p>
+      <span class="closing-signature">李家小孩</span>
       <div class="music">
         <p id="music-title">圣诞音乐 · Jingle Bells</p>
         <audio id="christmas-song" src="jingle-bells.mp3" loop controls preload="auto" aria-labelledby="music-title"></audio>
